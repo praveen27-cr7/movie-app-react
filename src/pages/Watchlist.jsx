@@ -13,6 +13,7 @@ const Watchlist = () => {
     selectedGenre === '' || movie.genre_ids.includes(parseInt(selectedGenre))
    ))
  
+
   return (
     <div>
       <input type="text" placeholder='Search movies...' 

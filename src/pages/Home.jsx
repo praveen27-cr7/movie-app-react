@@ -11,18 +11,19 @@ const Home = () => {
  const [search, setSearch] = useState('')
  const [isLoading, setIsLoading] = useState(true)
 
+  const apiKey = import.meta.env.VITE_API_KEY  
  useEffect(() => {
 
      if(search){
-      axios(`https://api.themoviedb.org/3/search/movie?query=${search}&api_key=c7f36c93cb51774f4c3c22c74364094c`)
+      axios(`https://api.themoviedb.org/3/search/movie?query=${search}&api_key=${apiKey}`)
       .then((res) => setMovies(res.data.results))
       .catch((err) => console.log(err)).finally(() => setIsLoading(false))
       return
      }
-    axios(`https://api.themoviedb.org/3/movie/popular?page=${page}&api_key=c7f36c93cb51774f4c3c22c74364094c`)
+    axios(`https://api.themoviedb.org/3/movie/popular?page=${page}&api_key=${apiKey}`)
     .then((res) => setMovies(res.data.results))
     .catch((err) => console.log(err)).finally(() => setIsLoading(false))
- }, [page, search, isLoading])
+ }, [page, search, isLoading, apiKey])
 
  if(isLoading){
   return <Loading />

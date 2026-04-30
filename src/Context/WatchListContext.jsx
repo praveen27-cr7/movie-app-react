@@ -13,6 +13,7 @@ const WatchListProvider = ({children}) => {
   });
   const [genres, setGenres] = useState([])
 
+  const apiKey = import.meta.env.VITE_API_KEY
   
   useEffect(() => {
     localStorage.setItem('watchList', JSON.stringify(watchList))
@@ -20,10 +21,10 @@ const WatchListProvider = ({children}) => {
 
   useEffect(() => {
 
-    axios(`https://api.themoviedb.org/3/genre/movie/list?api_key=c7f36c93cb51774f4c3c22c74364094c`)
+    axios(`https://api.themoviedb.org/3/genre/movie/list?api_key=${apiKey}`)
     .then((res) => setGenres(res.data.genres || []))
     .catch((err) => console.log(err))
- }, [])
+ }, [apiKey])
 
  const toggleWatchList = (movie) => {
     const index = watchList.findIndex(item => item.id === movie.id)
